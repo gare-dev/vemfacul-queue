@@ -1,0 +1,23 @@
+{
+  "devDependencies": {
+    "@types/pg": "^8.15.5",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@huggingface/inference": "^4.8.0",
+    "bullmq": "^5.58.7",
+    "ioredis": "^5.7.0",
+    "pg": "^8.16.3"
+  },
+  "name": "vemfacul-queues",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "worker": "ts-node-dev --env-file .env src/workers/essayWorker.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
