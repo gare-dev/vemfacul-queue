@@ -3,10 +3,12 @@ import IORedis from "ioredis";
 import client from "../config/huggingface"; // seu client da IA
 import { EssaysRepository } from "../repositories/EssayRepository"; // função que insere no banco
 import formatRedacaoFeedback from "../../utils/formatEssay";
+import { NotificationsRepository } from "../repositories/NotificationsRepository";
 
 const connection = new IORedis(process.env.IOREDIS_URL ?? "", { maxRetriesPerRequest: null });
 
-const repository = new EssaysRepository()
+const essay_repo = new EssaysRepository()
+const noti_repo = new NotificationsRepository()
 
 const essayWorker = new Worker(
     "essayQueue",
@@ -36,7 +38,8 @@ NOTA = [valor numérico de 0 a 1000]`
             const nota = match ? parseInt(match[1], 10) : null;
             const formated_answer = formatRedacaoFeedback(text ?? "");
 
-            await repository.insertEssay(id_user, essay, title, theme, nota, formated_answer);
+            await essay_repo.insertEssay(id_user, essay, title, theme, nota, formated_answer);
+            await noti_repo.insertNotification(id_user, `A correção da redação com o título '${title}' já está disponível na aba de redações!`)
 
             return { notes: formated_answer, score: nota };
         } catch (error: any) {
