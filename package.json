@@ -15,7 +15,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "worker": "ts-node-dev --env-file .env src/workers/essayWorker.ts"
+    "worker_essay": "ts-node-dev --env-file .env src/workers/essayWorker.ts",
+    "worker_post": "ts-node-dev --env-file .env src/workers/reportedPostsWorker.ts"
   },
   "keywords": [],
   "author": "",
