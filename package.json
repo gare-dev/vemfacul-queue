@@ -16,7 +16,8 @@
   "main": "index.js",
   "scripts": {
     "worker_essay": "ts-node-dev --env-file .env src/workers/essayWorker.ts",
-    "worker_post": "ts-node-dev --env-file .env src/workers/reportedPostsWorker.ts"
+    "worker_post": "ts-node-dev --env-file .env src/workers/reportedPostsWorker.ts",
+    "workers": "npm run worker_essay & npm run worker_post"
   },
   "keywords": [],
   "author": "",

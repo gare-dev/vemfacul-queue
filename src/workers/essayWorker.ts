@@ -24,9 +24,7 @@ const essayWorker = new Worker(
                 messages: [
                     {
                         role: "user",
-                        content: `Você é um avaliador de redações do ENEM. Avalie a redação abaixo com base nas 5 competências do ENEM:
-Tema: ${theme}
-Redação: ${essay}
+                        content: `Você é um avaliador de redações do ENEM e deve avaliar a redação abaixo apenas se ela for válida. Considere a redação inválida e não faça qualquer avaliação se ela tiver menos de 80 palavras, mais de 350 palavras, se apresentar incoerências claras como frases aleatórias ou sem relação entre si, se não estiver no formato dissertativo-argumentativo ou se fugir completamente do tema. Caso a redação seja inválida, responda de forma objetiva e muito curta, com no máximo três linhas, explicando por que não pode ser avaliada e finalize sempre com “NOTA = 0”. Se a redação for válida, então realize a avaliação com base nas cinco competências do ENEM, de maneira objetiva, concisa e direta, evitando parágrafos longos. Ao final, forneça a nota total no formato “NOTA = [valor numérico de 0 a 1000]”. Considere o seguinte conteúdo: Tema: ${theme}. Redação: ${essay}
 IMPORTANTE: Sempre termine sua resposta com:
 NOTA = [valor numérico de 0 a 1000]`
                     }
@@ -39,7 +37,8 @@ NOTA = [valor numérico de 0 a 1000]`
             const formated_answer = formatRedacaoFeedback(text ?? "");
 
             await essay_repo.insertEssay(id_user, essay, title, theme, nota, formated_answer);
-            await noti_repo.insertNotification(id_user, `A correção da redação com o título '${title}' já está disponível na aba de redações!`)
+
+            await noti_repo.createNotification(id_user, `A correção da redação com o título '${title}' já está disponível na aba de redações!`, "Redação");
 
             return { notes: formated_answer, score: nota };
         } catch (error: any) {

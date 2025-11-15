@@ -25,13 +25,13 @@ const reportedPostsWorker = new Worker(
                 console.log("❌ Conteúdo impróprio detectado. Removendo post denunciado.")
                 return await Promise.all([
                     reportedPosts_repo.updateReportedPostStatus(job.data.id_post, "REMOVED"),
-                    noti_repo.insertNotification(id_user, `Uma post denunciado por você foi removido por conter conteúdo impróprio.`),
+                    noti_repo.insertNotification(id_user, `Uma post denunciado por você foi removido por conter conteúdo impróprio.`, "Denuncias"),
                 ]);
             }
             console.log("✅ Conteúdo apropriado. Ignorando denúncia.")
             return await Promise.all([
                 reportedPosts_repo.updateReportedPostStatus(job.data.id_post, "IGNORED"),
-                noti_repo.insertNotification(id_user, `Uma post denunciado por você foi revisado e não violou nossas diretrizes.`)
+                noti_repo.insertNotification(id_user, `Uma post denunciado por você foi revisado e não violou nossas diretrizes.`, "Denuncias")
             ])
         } catch (error) {
             console.log(error)
